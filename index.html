@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secret Message 🤫</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            min-height: 300px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .emoji {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+
+        .emoji:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .emoji:active {
+            transform: scale(0.9);
+        }
+
+        .click-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        .secret-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 18px;
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.6;
+            animation: reveal 0.6s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>🤫 आपके लिए Secret Message</h2>
+
+        <div
+            class="emoji"
+            id="secretEmoji"
+            onclick="showMessage()"
+        >
+            🔒
+        </div>
+
+        <p class="click-text">
+            🔒 पर क्लिक करो
+        </p>
+
+        <div
+            class="secret-message"
+            id="secretMessage"
+        >
+            😂 Hi खुशी चुड़ैल,<br>
+            कैसी हो?<br>
+            दिमाग घुटने में है क्या? 🤣
+        </div>
+
+    </div>
+
+    <script>
+
+        function showMessage() {
+
+            document.getElementById("secretEmoji").innerHTML = "🎉";
+
+            document.getElementById("secretMessage").style.display = "block";
+
+            document.querySelector(".click-text").innerHTML =
+                "🤣 Secret Message खुल गया!";
+
+        }
+
+    </script>
+
+</body>
+</html>
